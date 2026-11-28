@@ -71,20 +71,22 @@ nav {
     color: grey;
 }
 
-main{
+main {
     display: flex;
     height: 100%;
     justify-content: space-between;
 }
-.kiri-main{
+
+.kiri-main {
     background-color: var(--abu);
     height: 100%;
     display: flex;
     flex-direction: column;
     width: 3.5%;
-    justify-content:  space-between;
+    justify-content: space-between;
 }
-.kiri-main div{
+
+.kiri-main div {
     padding: 5px;
     display: flex;
     flex-direction: column;
@@ -92,9 +94,10 @@ main{
     justify-content: center;
     align-items: center;
     height: 100%;
-    border-top:1px solid rgb(173, 171, 171);
+    border-top: 1px solid rgb(173, 171, 171);
 }
-.tengah-main{
+
+.tengah-main {
     display: flex;
     width: 1800px;
     background-color: var(--abu);
@@ -103,14 +106,16 @@ main{
     border-radius: 20px;
     border: 1px solid rgb(73, 72, 72);
 }
-.tengah-main img{
+
+.tengah-main img {
     position: relative;
 }
-.home-formation{
+
+.home-formation {
     position: absolute;
     right: 80%;
     background-color: var(--abu);
-    border-left: 5px solid red  ;
+    border-left: 5px solid red;
     padding: 5px;
     display: flex;
     flex-direction: column;
@@ -118,36 +123,13 @@ main{
     width: 10%;
     color: red;
 }
-.home-formation h1{
+
+.home-formation h1 {
     font-weight: 100;
     font-size: 20px;
 }
-.home-formation select{
-    display: flex;
-    background-color: var(--hitam);
-    color: white;
-    justify-content: center;
-    align-items: center;
-    padding: 5px;
-    border-radius: 5px;
-}
-.enemy-formation{
-    position: absolute;
-    background-color: var(--abu);
-    border-right: 5px solid blue  ;
-    left: 83%;
-    padding: 5px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 10%;
-    color: blue;
-}
-.enemy-formation h1{
-    font-weight: 100;
-    font-size: 20px;
-}
-.enemy-formation select{
+
+.home-formation select {
     display: flex;
     background-color: var(--hitam);
     color: white;
@@ -157,18 +139,47 @@ main{
     border-radius: 5px;
 }
 
-.tengah-bawah{
+.enemy-formation {
+    position: absolute;
+    background-color: var(--abu);
+    border-right: 5px solid blue;
+    left: 70%;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 10%;
+    color: blue;
+}
+
+.enemy-formation h1 {
+    font-weight: 100;
+    font-size: 20px;
+}
+
+.enemy-formation select {
+    display: flex;
+    background-color: var(--hitam);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.tengah-bawah {
     display: flex;
     flex-direction: column;
     position: absolute;
-    left: 92%;
+    left: 80%;
     top: 79%;
     background-color: rgb(5, 9, 26);
     width: 50px;
     border: 1px solid grey;
     border-radius: 5px;
 }
-.tengah-bawah img{
+
+.tengah-bawah img {
     background-color: var(--hitam);
     border: 1px solid grey;
     margin: 7px;
@@ -177,9 +188,115 @@ main{
 
 }
 
-footer{
+.kanan-main {
     display: flex;
-    height:5%;
+    flex-direction: column;
+    border-top: 1px solid grey;
+
+    background-color: var(--abu);
+    color: white;
+    padding-left: 20px;
+    padding-top: 20px;
+}
+
+.kanan-main div h1 {
+    border-left: 5px solid orange;
+    color: grey;
+    font-size: 22px;
+}
+
+.kanan-main div div {
+    gap: 10px;
+    display: flex;
+    padding-left: 10px;
+}
+
+.kanan-main div div div {
+    width: 30px;
+    display: flex;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.pitch-color {
+    display: flex;
+    flex-direction: column;
+}
+
+.color-pitch {
+    width: 100%;
+    display: flex;
+    height: 50px;
+}
+
+.color-pitch div {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.color-pitch .green {
+    background-color: green;
+}
+
+.color-pitch .brown {
+    background-color: brown;
+}
+
+.color-pitch .purple {
+    background-color: purple;
+}
+
+.color-pitch {
+    display: flex;
+}
+
+.squad-colors {
+    display: flex;
+    flex-direction: column;
+}
+
+.colors-squad {
+    display: flex;
+}
+
+.colors-squad .red {
+    background-color: red;
+}
+
+.colors-squad .yellow {
+    background-color: yellow;
+    border: 2px solid white;
+}
+
+.colors-squad .magenta {
+    background-color: magenta;
+}
+
+.away-colors {
+    display: flex;
+    flex-direction: column;
+}
+
+.away-colors div .blue {
+    background-color: blue;
+}
+
+.away-colors div .pink {
+    background-color: pink;
+}
+
+.away-colors div .lime-green {
+    background-color: lime;
+}
+
+.goalkeeper-colors div div {
+    background-color: orange;
+}
+
+footer {
+    display: flex;
+    height: 5%;
     width: 100%;
     color: white;
     justify-content: center;
