@@ -28,47 +28,60 @@
     <main>
         <div class="kiri-main">
             <div class="first-kiri-main">
-                <img src="Media Files/icons/move.svg" alt="">
-                <img src="Media Files/icons/eraser.svg" alt="">
+                <img src="Media Files/icons/move.svg" class="tool" data-tool="move" id="move" alt="">
+                <img src="Media Files/icons/eraser.svg" class="tool" data-tool="eraser" id="eraser" alt="">
             </div>
             <div class="second-kiri-main">
-                <img src="Media Files/icons/cone.svg" alt="">
-                <img src="Media Files/icons/text.svg" alt="">
+                <img src="Media Files/icons/cone.svg" class="tool" data-tool="cone" id="cone" alt="">
+                <img src="Media Files/icons/text.svg" class="tool" data-tool="note" alt="">
             </div>
             <div class="third-kiri-main">
-                <img src="Media Files/icons/arrow.svg" alt="">
-                <img src="Media Files/icons/arrow-run.svg" alt="">
-                <img src="Media Files/icons/arrow-pass.svg" alt="">
-                <img src="Media Files/icons/arrow-press.svg" alt="">
-                <img src="Media Files/icons/line.svg" alt="">
-                <img src="Media Files/icons/link.svg" alt="">
-                <img src="Media Files/icons/path-find.svg" alt="">
+                <img src="Media Files/icons/arrow.svg" class="tool" data-tool="arrow" alt="">
+                <img src="Media Files/icons/arrow-run.svg" class="tool" data-tool="arrow-run" alt="">
+                <img src="Media Files/icons/arrow-pass.svg" class="tool" data-tool="arrow-pass" alt="">
+                <img src="Media Files/icons/arrow-press.svg" class="tool" data-tool="arrow-press" alt="">
+                <img src="Media Files/icons/line.svg" class="tool" data-tool="line" alt="">
+                <img src="Media Files/icons/link.svg" class="tool" data-tool="link" alt="">
+                <img src="Media Files/icons/path-find.svg" class="tool" data-tool="path-find" alt="">
             </div>
             <div class="fourth-kiri-main">
-                <img src="Media Files/icons/zoom-in.svg" alt="">
-                <img src="Media Files/icons/zoom-out.svg" alt="">
-                <img src="Media Files/icons/theme.svg" alt="">
+                <img src="Media Files/icons/zoom-in.svg" class="tool" data-tool="zoom-in" alt="">
+                <img src="Media Files/icons/zoom-out.svg" class="tool" data-tool="zoom-out" alt="">
+                <img src="Media Files/icons/theme.svg" class="tool" data-tool="theme" alt="">
             </div>
         </div>
         <div class="tengah-main">
             <div class="home-formation">
                 <h1>HOME</h1>
                 <select name="formation-home" id="formation" class="formation-home">
-                    <option value="4-4-3">4-4-3</option>
+                    <option value="none" disabled selected>Choose Formation</option>
+                    <option value="4-4-2">4-4-2</option>
                     <option value="4-3-3">4-3-3</option>
+                    <option value="3-5-2">3-5-2</option>
+                    <option value="4-5-1">4-5-1</option>
+                    <option value="3-4-3">3-4-3</option>
+                    <option value="5-3-2">5-3-2</option>
                 </select>
             </div>
-            <div class="enemy-formation">   
+            <div class="enemy-formation">
                 <h1>AWAY</h1>
                 <select name="formation-home" id="formation" class="formation-home">
-                    <option value="4-4-3">4-4-3</option>
+                    <option value="none" disabled selected>Choose Formation</option>
+                    <option value="4-4-2">4-4-2</option>
                     <option value="4-3-3">4-3-3</option>
+                    <option value="3-5-2">3-5-2</option>
+                    <option value="4-5-1">4-5-1</option>
+                    <option value="3-4-3">3-4-3</option>
+                    <option value="5-3-2">5-3-2</option>
                 </select>
             </div>
             <div class="tengah-bawah">
                 <img src="Media Files/icons/plus.svg" alt="">
                 <img src="Media Files/icons/minus.svg" alt="">
                 <img src="Media Files/icons/frame.svg" alt="">
+            </div>
+            <div class="svg-svg">
+
             </div>
         </div>
         <div class="kanan-main">
@@ -103,10 +116,14 @@
                 </div>
             </div>
             <div class="team-roster">
-                <h2>HOME</h2>
-                <h2>AWAY</h2>
+                <h1>TEAM ROSTER</h1>
+                <div>
+                    <h2>HOME</h2>
+                    <h2>AWAY</h2>
+                </div>
             </div>
             <div class="selection">
+                <h1>SELECTION</h1>
                 <p>Nothing selected. Click a marker on the pitch</p>
             </div>
             <div class="board stats">
@@ -116,8 +133,9 @@
         </div>
     </main>
     <footer>
-        <h1>Tool : <span>none</span></h1>
+        <h1>Tool : <span>NONE</span></h1>
     </footer>
 </body>
 <script src="script.js"></script>
+
 </html>

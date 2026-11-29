@@ -2,7 +2,9 @@ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 svg.style.backgroundColor = 'grey'
 svg.style.width = '100%'
 svg.style.height = '100%'
-const container = document.querySelector('.tengah-main')
+const container = document.querySelector('.svg-svg')
+
+
 const garisLuar = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
 garisLuar.setAttribute('width', 1351)
 garisLuar.setAttribute('height', 825)
@@ -49,18 +51,20 @@ titikPenalti.setAttribute('r', 5)
 titikPenalti.setAttribute('fill', 'white')
 svg.appendChild(titikPenalti)
 
+console.log(container.clientWidth);
+
 
 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
 line.setAttribute('y1', 0)
-line.setAttribute('x1', 750)
+line.setAttribute('x1', container.clientWidth / 2)
 line.setAttribute('y2', 825)
-line.setAttribute('x2', 750)
+line.setAttribute('x2', container.clientWidth/2)
 line.setAttribute('stroke', 'white')
 line.setAttribute('stroke-width', 2)
 svg.appendChild(line)
 
 const bulatTengah = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-bulatTengah.setAttribute('cx', 750)
+bulatTengah.setAttribute('cx', container.clientWidth/2)
 bulatTengah.setAttribute('cy', 400)
 bulatTengah.setAttribute('stroke', 'white')
 bulatTengah.setAttribute('stroke-width', '2')
@@ -69,7 +73,7 @@ bulatTengah.setAttribute('r', 100)
 svg.appendChild(bulatTengah)
 
 const titikTengah = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-titikTengah.setAttribute('cx', 750)
+titikTengah.setAttribute('cx', container.clientWidth/2)
 titikTengah.setAttribute('cy', 400)
 titikTengah.setAttribute('stroke', 'white')
 titikTengah.setAttribute('stroke-width', 2)
@@ -115,3 +119,47 @@ svg.appendChild(titikPenaltiKanan)
 
 
 container.appendChild(svg)
+
+
+
+
+
+const tools = document.querySelectorAll('.tool')
+let toolact = 'None'
+const toolText = document.querySelector('footer span')
+tools.forEach(tool => {
+    console.log(tool.dataset.tool);
+    tool.addEventListener('click', (e) => {
+        if (tool.dataset.tool == toolact) {
+            tools.forEach(element => {
+                element.classList.remove('toolAct')
+            });
+            toolact = 'None'
+            toolText.textContent = toolact
+        } else if (toolact == 'None') {
+            tools.forEach(element => {
+                element.classList.remove('toolAct')
+                toolact = 'None'
+            });
+            toolText.textContent = tool.dataset.tool.toUpperCase()
+            tool.classList.add('toolAct')
+            toolact = tool.dataset.tool
+        } else if (toolact !== 'None') {
+            tools.forEach(element => {
+                element.classList.remove('toolAct')
+                toolact = 'None'
+            });
+            toolText.textContent = tool.dataset.tool.toUpperCase()
+            tool.classList.add('toolAct')
+            toolact = tool.dataset.tool
+        }
+        console.log(toolact);
+
+    })
+})
+
+document.body.addEventListener('wheel',(e)=>{
+    console.log(e.deltaY);
+    
+    e.preventDefault()
+},{passive : false})
