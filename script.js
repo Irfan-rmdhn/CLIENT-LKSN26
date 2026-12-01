@@ -58,13 +58,13 @@ const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
 line.setAttribute('y1', 0)
 line.setAttribute('x1', container.clientWidth / 2)
 line.setAttribute('y2', 825)
-line.setAttribute('x2', container.clientWidth/2)
+line.setAttribute('x2', container.clientWidth / 2)
 line.setAttribute('stroke', 'white')
 line.setAttribute('stroke-width', 2)
 svg.appendChild(line)
 
 const bulatTengah = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-bulatTengah.setAttribute('cx', container.clientWidth/2)
+bulatTengah.setAttribute('cx', container.clientWidth / 2)
 bulatTengah.setAttribute('cy', 400)
 bulatTengah.setAttribute('stroke', 'white')
 bulatTengah.setAttribute('stroke-width', '2')
@@ -73,7 +73,7 @@ bulatTengah.setAttribute('r', 100)
 svg.appendChild(bulatTengah)
 
 const titikTengah = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-titikTengah.setAttribute('cx', container.clientWidth/2)
+titikTengah.setAttribute('cx', container.clientWidth / 2)
 titikTengah.setAttribute('cy', 400)
 titikTengah.setAttribute('stroke', 'white')
 titikTengah.setAttribute('stroke-width', 2)
@@ -118,7 +118,6 @@ titikPenaltiKanan.setAttribute('fill', 'white')
 svg.appendChild(titikPenaltiKanan)
 
 
-container.appendChild(svg)
 
 
 
@@ -158,8 +157,67 @@ tools.forEach(tool => {
     })
 })
 
-document.body.addEventListener('wheel',(e)=>{
-    console.log(e.deltaY);
-    
-    e.preventDefault()
-},{passive : false})
+// document.body.addEventListener('wheel',(e)=>{
+//     console.log(e.deltaY);
+
+//     e.preventDefault()
+// },{passive : false})
+const kiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+kiper1.setAttribute('x', 80)
+kiper1.setAttribute('rx', 5)
+kiper1.setAttribute('y', 385)
+kiper1.setAttribute('width', 30)
+kiper1.setAttribute('height', 30)
+kiper1.setAttribute('fill', 'orange')
+kiper1.setAttribute('stroke', 'white')
+kiper1.setAttribute('stroke-width', 3)
+
+const textKiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+textKiper1.textContent = '1'
+textKiper1.setAttribute('text-anchor', 'middle')
+textKiper1.setAttribute('x', 95)
+textKiper1.setAttribute('font-family','Verdana,sans-serif')
+textKiper1.setAttribute('y', 405)
+svg.appendChild(kiper1)
+svg.appendChild(textKiper1)
+
+const kiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+kiper2.setAttribute('x', 1240)
+kiper2.setAttribute('rx', 5)
+kiper2.setAttribute('y', 385)
+kiper2.setAttribute('width', 30)
+kiper2.setAttribute('height', 30)
+kiper2.setAttribute('fill', 'orange')
+kiper2.setAttribute('stroke', 'white')
+kiper2.setAttribute('stroke-width', 3)
+
+const textKiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+textKiper2.textContent = '1'
+textKiper2.setAttribute('text-anchor', 'middle')
+textKiper2.setAttribute('x', 1254)
+textKiper2.setAttribute('font-family','Verdana,sans-serif')
+textKiper2.setAttribute('y', 405)
+svg.appendChild(kiper2)
+svg.appendChild(textKiper2)
+for (let i = 0; i < 20; i++) {
+    const bulat = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+    const randomX = Math.random() * 1070 + 50
+    const randomY = Math.random() * 820 + 50
+
+    text.textContent = 'R'
+    text.setAttribute('text-anchor', 'middle')
+    text.setAttribute('x', randomX)
+    text.setAttribute('y', randomY + 5)
+
+    bulat.setAttribute('cx', randomX)
+    bulat.setAttribute('cy', randomY)
+    bulat.setAttribute('r', 15)
+    bulat.setAttribute('fill', 'red')
+    bulat.setAttribute('stroke', 'white')
+
+    svg.appendChild(bulat)
+    svg.appendChild(text)
+}
+
+container.appendChild(svg)
