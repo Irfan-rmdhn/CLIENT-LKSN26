@@ -51,7 +51,6 @@ titikPenalti.setAttribute('r', 5)
 titikPenalti.setAttribute('fill', 'white')
 svg.appendChild(titikPenalti)
 
-console.log(container.clientWidth);
 
 
 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
@@ -127,7 +126,6 @@ const tools = document.querySelectorAll('.tool')
 let toolact = 'None'
 const toolText = document.querySelector('footer span')
 tools.forEach(tool => {
-    console.log(tool.dataset.tool);
     tool.addEventListener('click', (e) => {
         if (tool.dataset.tool == toolact) {
             tools.forEach(element => {
@@ -156,68 +154,176 @@ tools.forEach(tool => {
 
     })
 })
-
 // document.body.addEventListener('wheel',(e)=>{
 //     console.log(e.deltaY);
 
 //     e.preventDefault()
 // },{passive : false})
-const kiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
-kiper1.setAttribute('x', 80)
-kiper1.setAttribute('rx', 5)
-kiper1.setAttribute('y', 385)
-kiper1.setAttribute('width', 30)
-kiper1.setAttribute('height', 30)
-kiper1.setAttribute('fill', 'orange')
-kiper1.setAttribute('stroke', 'white')
-kiper1.setAttribute('stroke-width', 3)
 
-const textKiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
-textKiper1.textContent = '1'
-textKiper1.setAttribute('text-anchor', 'middle')
-textKiper1.setAttribute('x', 95)
-textKiper1.setAttribute('font-family','Verdana,sans-serif')
-textKiper1.setAttribute('y', 405)
-svg.appendChild(kiper1)
-svg.appendChild(textKiper1)
-
-const kiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
-kiper2.setAttribute('x', 1240)
-kiper2.setAttribute('rx', 5)
-kiper2.setAttribute('y', 385)
-kiper2.setAttribute('width', 30)
-kiper2.setAttribute('height', 30)
-kiper2.setAttribute('fill', 'orange')
-kiper2.setAttribute('stroke', 'white')
-kiper2.setAttribute('stroke-width', 3)
-
-const textKiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
-textKiper2.textContent = '1'
-textKiper2.setAttribute('text-anchor', 'middle')
-textKiper2.setAttribute('x', 1254)
-textKiper2.setAttribute('font-family','Verdana,sans-serif')
-textKiper2.setAttribute('y', 405)
-svg.appendChild(kiper2)
-svg.appendChild(textKiper2)
-for (let i = 0; i < 20; i++) {
-    const bulat = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
-    const randomX = Math.random() * 1070 + 50
-    const randomY = Math.random() * 820 + 50
-
-    text.textContent = 'R'
-    text.setAttribute('text-anchor', 'middle')
-    text.setAttribute('x', randomX)
-    text.setAttribute('y', randomY + 5)
-
-    bulat.setAttribute('cx', randomX)
-    bulat.setAttribute('cy', randomY)
-    bulat.setAttribute('r', 15)
-    bulat.setAttribute('fill', 'red')
-    bulat.setAttribute('stroke', 'white')
-
-    svg.appendChild(bulat)
-    svg.appendChild(text)
+const formasi = {
+    '4-3-3': {
+        2: { x: 265, y: 140 },
+        3: { x: 265, y: 325 },
+        4: { x: 265, y: 470 },
+        5: { x: 265, y: 660 },
+        6: { x: 585, y: 250 },
+        7: { x: 585, y: 400 },
+        8: { x: 585, y: 550 },
+        9: { x: 900, y: 150 },
+        10: { x: 900, y: 400 },
+        11: { x: 900, y: 650 },
+    },
+    '4-4-2': {
+        2: { x: 265, y: 140 },
+        3: { x: 265, y: 325 },
+        4: { x: 265, y: 470 },
+        5: { x: 265, y: 660 },
+        6: { x: 585, y: 140 },
+        7: { x: 585, y: 325 },
+        8: { x: 585, y: 470 },
+        9: { x: 585, y: 660 },
+        10: { x: 785, y: 250 },
+        11: { x: 785, y: 550 },
+        
+    },
+    '4-5-1': {
+        2: { x: 300, y: 140 },
+        3: { x: 265, y: 325 },
+        4: { x: 265, y: 470 },
+        5: { x: 300, y: 660 },
+        6: { x: 585, y: 140 },
+        7: { x: 495, y: 325 },
+        8: { x: 495, y: 470 },
+        9: { x: 585, y: 660 },
+        10: { x: 585, y: 400 },
+        11: { x: 700, y: 400 },
+    },
+    '3-5-2': {
+        2: { x: 300, y: 250 },
+        3: { x: 300, y: 400 },
+        4: { x: 300, y: 550 },
+        5: { x: 585, y: 140 },
+        6: { x: 495, y: 325 },
+        7: { x: 495, y: 470 },
+        8: { x: 585, y: 660 },
+        9: { x: 585, y: 400 },
+        10: { x: 685, y: 325 },
+        11: { x: 685, y: 470 },
+    },
 }
+
+function renderFormation(formasis) {
+    const data = formasi[formasis]
+
+    document.querySelectorAll('.player').forEach(item => {
+        item.remove()
+    })
+    const colorsquad = document.querySelectorAll('#squadclr')
+    colorsquad[0].style.border = '3px solid white'
+    console.log();
+
+    Object.entries(data).forEach((item) => {
+        const bulat = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+        bulat.setAttribute('fill', 'red')
+        colorsquad.forEach(color => {
+            color.addEventListener('click', () => {
+                bulat.setAttribute('fill', color.classList[0])
+
+                colorsquad.forEach(ite => {
+                    ite.style.border = 'none'
+                })
+                color.style.border = '3px solid white'
+            })
+        })
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+        console.log(item[1].x);
+        text.textContent = item[0]
+        text.setAttribute('text-anchor', 'middle')
+        text.setAttribute('x', item[1].x)
+        text.setAttribute('fill', 'white')
+        text.setAttribute('y', item[1].y + 5)
+        text.setAttribute('font-size', 15)
+        text.classList.add('player')
+
+        bulat.classList.add('player')
+        bulat.setAttribute('cx', item[1].x)
+        bulat.setAttribute('cy', item[1].y)
+        bulat.setAttribute('r', 15)
+        bulat.setAttribute('stroke', 'white')
+        bulat.setAttribute('stroke-width', 2)
+        svg.appendChild(bulat)
+        svg.appendChild(text)
+
+
+
+
+
+        const kiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+        kiper1.setAttribute('x', 80)
+        kiper1.setAttribute('rx', 5)
+        kiper1.setAttribute('y', 385)
+        kiper1.setAttribute('width', 30)
+        kiper1.setAttribute('height', 30)
+        kiper1.setAttribute('fill', 'orange')
+        kiper1.setAttribute('stroke', 'white')
+        kiper1.setAttribute('stroke-width', 3)
+
+        const textKiper1 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+        textKiper1.textContent = '1'
+        textKiper1.setAttribute('text-anchor', 'middle')
+        textKiper1.setAttribute('x', 95)
+        textKiper1.setAttribute('font-family', 'Verdana,sans-serif')
+        textKiper1.setAttribute('y', 405)
+        svg.appendChild(kiper1)
+        svg.appendChild(textKiper1)
+
+        const kiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+        kiper2.setAttribute('x', 1240)
+        kiper2.setAttribute('rx', 5)
+        kiper2.setAttribute('y', 385)
+        kiper2.setAttribute('width', 30)
+        kiper2.setAttribute('height', 30)
+        kiper2.setAttribute('fill', 'orange')
+        kiper2.setAttribute('stroke', 'white')
+        kiper2.setAttribute('stroke-width', 3)
+
+        const textKiper2 = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+        textKiper2.textContent = '1'
+        textKiper2.setAttribute('text-anchor', 'middle')
+        textKiper2.setAttribute('x', 1254)
+        textKiper2.setAttribute('font-family', 'Verdana,sans-serif')
+        textKiper2.setAttribute('y', 405)
+        svg.appendChild(kiper2)
+        svg.appendChild(textKiper2)
+
+    })
+
+}
+const bulat = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+text.textContent = 1
+text.setAttribute('text-anchor', 'middle')
+text.setAttribute('x', 400)
+text.setAttribute('fill', 'white')
+text.setAttribute('y', 650 + 5)
+text.setAttribute('font-size', 15)
+
+bulat.setAttribute('cx', 450)
+bulat.setAttribute('cy', 400)
+bulat.setAttribute('r', 15)
+bulat.setAttribute('fill', 'blue')
+bulat.setAttribute('stroke', 'white')
+bulat.setAttribute('stroke-width', 2)
+svg.appendChild(bulat)
+svg.appendChild(text)
+
+
+const formateSquad = document.querySelector('.formation-home')
+formateSquad.addEventListener('change', (e) => {
+    console.log(e.target.value);
+
+    renderFormation(e.target.value)
+})
 
 container.appendChild(svg)

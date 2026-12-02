@@ -238,6 +238,7 @@ main {
 
 .color-pitch .green {
     background-color: green;
+    border: 3px solid white;
 }
 
 .color-pitch .brown {
@@ -263,11 +264,11 @@ main {
 
 .colors-squad .red {
     background-color: red;
+    /* border: 3px solid white; */
 }
 
 .colors-squad .yellow {
     background-color: yellow;
-    border: 2px solid white;
 }
 
 .colors-squad .magenta {
@@ -293,6 +294,7 @@ main {
 
 .goalkeeper-colors div div {
     background-color: orange;
+    border: 3px solid white;
 }
 
 .team-roster{
@@ -340,7 +342,9 @@ footer {
 }
 
 
-
+#squadclr{
+    cursor: pointer;
+}
 .toolAct{
     background-color: orange;
     border-radius: 5px;
